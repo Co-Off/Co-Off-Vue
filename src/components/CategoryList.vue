@@ -1,45 +1,57 @@
 <script setup>
+import { computed, onMounted } from 'vue';
+import { useCategoriaStore } from '@/stores/categoria';
+
+import puristaImg from '@/assets/purista.png';
+import autoraisImg from '@/assets/autorais.png';
+import coadoImg from '@/assets/ico-coado2.png';
+import comidaImg from '@/assets/ico-comida3.png';
+import especiaisImg from '@/assets/ico-outras-bebidas.png';
+import outrosImg from '@/assets/shop.png';
+
+const categoriaStore = useCategoriaStore();
+
+// `chave` é um trecho do nome da categoria cadastrada na API (ignorando acentos e maiúsculas).
+const atalhos = [
+  { titulo: 'Bebidas Puristas', imagem: puristaImg, chave: 'purista' },
+  { titulo: 'Bebidas Autorais', imagem: autoraisImg, chave: 'autora' },
+  { titulo: 'Bebidas Coadas', imagem: coadoImg, chave: 'coad' },
+  { titulo: 'Comidas', imagem: comidaImg, chave: 'comida' },
+  { titulo: 'Bebidas Especiais', imagem: especiaisImg, chave: 'especia' },
+  { titulo: 'Outros Produtos', imagem: outrosImg, chave: 'outro' },
+];
+
+function normalizar(texto) {
+  return (texto || '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase();
+}
+
+const itens = computed(() =>
+  atalhos.map((atalho) => {
+    const categoria = categoriaStore.categorias.find((c) => normalizar(c.descricao).includes(atalho.chave));
+    return {
+      ...atalho,
+      to: categoria ? { name: 'Produtos', query: { categoria: categoria.id } } : { name: 'Produtos' },
+    };
+  }),
+);
+
+onMounted(() => {
+  categoriaStore.getCategorias().catch(() => {});
+});
 </script>
+
 <template>
-    <div class="flex-container">
-        <div>
-            <router-link :to ="{name: 'Produtos' }" class="button">
-                <img src="@/assets/purista.png" class="logo"/>
-                <div >Bebidas Puristas</div>
-            </router-link>
-        </div>
-        <div>
-            <router-link :to ="{name: 'Produtos' }" class="button">
-                <img src="@/assets/autorais.png" class="logo"/>
-                <div >Bebidas Autorais</div>
-            </router-link>
-        </div>
-        <div>
-            <router-link :to ="{name: 'Produtos' }" class="button">
-                <img src="@/assets/ico-coado2.png" class="logo"/>
-                <div >Bebidas Coadas</div>
-            </router-link>
-        </div>
-        <div>
-            <router-link :to ="{name: 'Produtos' }" class="button">
-                <img src="@/assets/ico-comida3.png" class="logo"/>
-                <div >Comidas</div>
-            </router-link>
-        </div> 
-        <div>
-            <router-link :to ="{name: 'Produtos' }" class="button">
-                <img src="@/assets/ico-outras-bebidas.png" class="logo"/>
-                <div >Bebidas Especiais</div>
-            </router-link>
-        </div>
-        <div>
-            <router-link :to ="{name: 'Produtos' }" class="button">
-                <img src="@/assets/shop.png" class="logo"/>
-                <div>Outros Produtos</div>
-            </router-link>
-        </div>
-    </div>
+  <div class="flex-container">
+    <router-link v-for="item in itens" :key="item.titulo" :to="item.to" class="button">
+      <img :src="item.imagem" :alt="item.titulo" class="logo" />
+      <span>{{ item.titulo }}</span>
+    </router-link>
+  </div>
 </template>
+
 <style scoped>
 .flex-container {
   display: grid;
