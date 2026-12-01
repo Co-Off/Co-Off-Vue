@@ -2,6 +2,8 @@
 
 Front-end da **Co-Off**, uma cafeteria. Num único app: a **loja** (cardápio, carrinho e compra) e a **área de administração** (`/admin`). Consome a [Co-Off-API](https://github.com/Co-Off/Co-Off-API).
 
+**Publicado em:** <https://co-off.class.fabricadesoftware.ifc.edu.br> (API: <https://api-cooff.class.fabricadesoftware.ifc.edu.br>).
+
 Feito com Vue 3, Vite, Pinia, Vue Router e Axios. Projeto final de Desenvolvimento Web 2 (IFC Araquari).
 
 ## O que tem
