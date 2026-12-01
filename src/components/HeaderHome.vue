@@ -1,6 +1,6 @@
 <script setup>
 import CartPlus from 'vue-material-design-icons/CartPlus.vue'
-import Account from 'vue-material-design-icons/Account.vue'
+import UserMenu from '@/components/UserMenu.vue'
 </script>
 
 <template>
@@ -14,13 +14,8 @@ import Account from 'vue-material-design-icons/Account.vue'
       <router-link :to="{ name: 'Carrinho' }" class="rota">
         <CartPlus class="icon-shop" />
       </router-link>
-      <router-link :to="{ name: 'Login' }" class="rota">
-        <button class="botao">
-          <div>Login</div>
-          <Account class="icon-login" />
-        </button>
-      </router-link>
     </div>
+    <UserMenu />
   </div>
 </template>
 

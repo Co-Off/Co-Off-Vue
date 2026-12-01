@@ -1,5 +1,5 @@
 {
-  "name": "project.json",
+  "name": "co-off-vue",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,17 +8,12 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore",
-    "format": "prettier --write src/",
-    "start": "serve -s dist"
+    "format": "prettier --write src/"
   },
   "dependencies": {
     "@mdi/font": "^7.4.47",
-    "@passageidentity/passage-auth": "^0.1.0-beta.28",
-    "@passageidentity/passage-elements": "^1.21.6",
     "axios": "^1.7.7",
-    "express": "^4.21.2",
     "pinia": "^2.3.0",
-    "serve": "^14.2.4",
     "swiper": "^11.1.15",
     "vite-plugin-pwa": "^0.20.5",
     "vue": "^3.4.29",

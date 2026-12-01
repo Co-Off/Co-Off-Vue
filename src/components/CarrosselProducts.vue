@@ -18,9 +18,9 @@ const currentProduct = ref({});
 
 async function getProdutos() {
   if (props.categoria_id) {
-    await produtoStore.getProdutosPorCategoria(props.categoria_id);
+    await produtoStore.getProdutosPorCategoria(props.categoria_id, { page_size: 12 });
   } else {
-    await produtoStore.getProdutos();
+    await produtoStore.getProdutos({ page_size: 12 });
   }
 }
 
@@ -67,7 +67,7 @@ const modules = [Navigation, Pagination, Autoplay];
         >
           <div @click="showProduct(produto)">
             <div class="produto-img-wrapper">
-              <img :src="produto.imagemDoProduto?.url" alt="produto.image" />
+              <img :src="produto.imagem?.url" alt="produto.image" />
               <i class="mdi mdi-heart-outline" />
             </div>
             <div class="produto-title-price">

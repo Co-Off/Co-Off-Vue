@@ -17,7 +17,7 @@ defineProps(['product'])
         </button>
         <div>
             <div class="produto-img-wrapper">
-              <img :src="product.imagemDoProduto?.url" alt="produto.image" />
+              <img :src="product.imagem?.url" alt="produto.image" />
               <i class="mdi mdi-heart-outline" />
             </div>
             <div class="produto-title-price">
