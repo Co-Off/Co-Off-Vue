@@ -86,8 +86,9 @@ async function comprar() {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: 100vh;
+  justify-content: flex-start;
+  min-height: calc(100vh - 62px);
+  padding: 2rem 1rem;
   background-color: #ffffff;
 }
 
@@ -129,8 +130,10 @@ async function comprar() {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  max-width: 150px;
+  flex: 1;
+  min-width: 0;
   gap: 0.3rem;
+  overflow-wrap: anywhere;
 }
 
 .quantidade {

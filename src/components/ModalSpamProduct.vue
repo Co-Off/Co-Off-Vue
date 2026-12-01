@@ -44,13 +44,17 @@ defineProps(['product'])
   justify-content: center;
   align-items: center;
   z-index: 100;
+  padding: 1rem;
 }
 
 .modal-content {
   background-color: white;
-  padding: 2rem;
-  border-radius: 10px;
-  width: 30%;
+  padding: 1.5rem;
+  border-radius: 16px;
+  width: min(440px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
 }
 
 .modal-header {
@@ -68,16 +72,17 @@ defineProps(['product'])
 .produto-img-wrapper {
     display: flex;
     justify-content: center;
-    align-items: top;
-    padding-top: 20px;
-    background-color: #ffffff;
-    height: 200px;
+    align-items: center;
+    background-color: #f6f6f6;
+    border-radius: 12px;
+    height: 240px;
+    padding: 1rem;
   }
-  
+
   .produto-img-wrapper img {
-    width: 153px;
-    height: 170px;
-    object-fit: cover;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
   }
   
   .produto-title-price {
@@ -85,13 +90,15 @@ defineProps(['product'])
     flex-direction: column;
     justify-content: space-evenly;
     align-items: center;
-    margin: 3px;
+    margin: 0.75rem 0 0.5rem;
+    gap: 0.25rem;
   }
-  
+
   .produto-title-price p {
     font-weight: bold;
-    font-size: 16px;
+    font-size: 1.1rem;
     color: #010101;
+    overflow-wrap: anywhere;
   }
   
   .produto-description-stars {
@@ -101,19 +108,26 @@ defineProps(['product'])
   }
   
   .produto-description-stars p {
-    font-size: 12px;
+    font-size: 0.9rem;
+    line-height: 1.5;
     color: #535050;
+    overflow-wrap: anywhere;
   }
   .btn-close{
+    display: block;
+    margin-left: auto;
+    margin-bottom: 0.5rem;
     font-size: 24px;
     color: #000000;
     background-color: #ffffff;
     border: none;
-    padding: 5px 10px;
-    border-radius: 5px;
+    padding: 4px 8px;
+    border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.3s ease;
-    margin-right: 10px;
+    transition: background-color 0.25s ease;
+  }
+  .btn-close:hover {
+    background-color: #f2f2f2;
   }
 
 </style>

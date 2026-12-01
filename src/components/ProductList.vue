@@ -97,14 +97,13 @@ onUnmounted(() => {
       <h3 class="spam">Produtos não encontrados!</h3>
     </div>
     <div v-for="produto in produtoStore.produtos" :key="produto.id" class="cards">
-      <div @click="showProduct(produto)">
+      <div class="card-corpo" @click="showProduct(produto)">
         <div class="produto-img-wrapper">
-          <img :src="produto.imagem?.url" alt="produto.image" />
-          <i class="mdi mdi-heart-outline" />
+          <img :src="produto.imagem?.url" :alt="produto.nome" loading="lazy" />
         </div>
         <div class="produto-title-price">
-          <p>{{ produto.nome }}</p>
-          <p>{{ formatPrice(produto.preco) }}</p>
+          <p class="produto-nome" :title="produto.nome">{{ produto.nome }}</p>
+          <p class="produto-preco">{{ formatPrice(produto.preco) }}</p>
         </div>
       </div>
       <button
@@ -149,10 +148,16 @@ onUnmounted(() => {
 .ordenacao {
   padding: 0.6rem 0.8rem;
   border: 1px solid #000;
-  border-radius: 8px;
+  border-radius: 999px;
   font-size: 1rem;
   background: #fff;
   color: #000;
+}
+
+.busca:focus-visible,
+.ordenacao:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
 }
 
 .busca {
@@ -178,91 +183,127 @@ onUnmounted(() => {
 .toast {
   position: fixed;
   top: 80px;
-  left: 80%;
-  transform: translateX(-50%);
+  right: 1rem;
+  max-width: min(360px, calc(100vw - 2rem));
   background-color: #000000;
   color: white;
-  padding: 10px 20px;
-  border-radius: 5px;
-  font-size: 16px;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  font-size: 0.95rem;
   z-index: 1000;
-  transition: opacity 0.5s ease;
-  min-width: 200px;
   text-align: center;
 }
 
-/* Estilos para os produtos */
+/* Grade responsiva: todos os cards têm a mesma largura e altura em cada linha */
+.produto-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.spam {
+  grid-column: 1 / -1;
+  color: #000;
+  padding: 2rem 0;
+}
+
 .cards {
-  width: 200px;
-  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   overflow: hidden;
-  position: relative;
-  border: solid;
-  padding-bottom: 20px;
-  border-radius: 20px;
-  border-width: 0.15em;
-  color: #000000;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 16px;
+  color: #000;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .cards:hover {
-  transform: scale(1.05, 1.05);
-  transition: 0.4s;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
 }
 
-/* Estilos da lista de produtos */
-.produto-list {
+.card-corpo {
+  flex: 1;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  padding: 1rem;
-  gap: 2rem;
-  text-align: center;
-  background-color: #ffffff;
+  flex-direction: column;
+  cursor: pointer;
 }
 
 .produto-img-wrapper {
+  aspect-ratio: 1 / 1;
   display: flex;
   justify-content: center;
-  align-items: top;
-  padding-top: 20px;
-  background-color: #ffffff;
-  height: 200px;
+  align-items: center;
+  padding: 1rem;
+  background-color: #f6f6f6;
 }
 
 .produto-img-wrapper img {
-  width: 153px;
-  height: 170px;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 .produto-title-price {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
   align-items: center;
-  margin: 3px;
+  gap: 0.35rem;
+  padding: 0.75rem 0.9rem 0;
 }
 
-.produto-title-price p {
-  font-weight: bold;
-  font-size: 16px;
+.produto-nome {
+  width: 100%;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: #010101;
+  /* no máximo 2 linhas; nomes longos terminam em "…" em vez de quebrar o card */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  min-height: 2.6em;
+}
+
+.produto-preco {
+  font-weight: 700;
+  font-size: 1.05rem;
   color: #010101;
 }
 
 .btn-carrinho {
+  margin: 0.9rem;
+  padding: 0.6rem 0.75rem;
   background-color: #000000;
   color: #ffffff;
-  border: none;
-  border-radius: 5px;
-  padding: 0.5rem 1rem;
-  font-size: 14px;
+  border: 1px solid #000;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
-  margin-top: 10px;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-carrinho:hover:not(:disabled) {
+  background-color: #fff;
+  color: #000;
 }
 
 .btn-carrinho:disabled {
   background-color: #888;
+  border-color: #888;
   cursor: not-allowed;
 }
 </style>

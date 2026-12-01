@@ -13,7 +13,11 @@ import HeaderProduto from '@/components/HeaderProduto.vue';
 
 <style scoped>
 h2{
+    margin: 2rem 1rem 1rem;
     text-align: center;
+    font-size: clamp(1.4rem, 3vw, 1.75rem);
+    font-weight: 600;
+    color: #000;
 }
 .back {
     text-decoration: none;

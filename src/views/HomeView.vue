@@ -20,9 +20,10 @@ main{
 margin: none;
 }
 h2{
-  margin: 30px;
+  margin: 2.5rem 1rem 1.5rem;
   text-align: center;
-  font-size: 28px;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-weight: 600;
   color: #000000;
 }
 </style>

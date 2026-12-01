@@ -34,24 +34,25 @@ function sair() {
 
 <style scoped>
 .menu-usuario {
-  position: absolute;
-  top: 18px;
-  right: 14px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.75rem;
   color: #fff;
-  font-size: 15px;
+  font-size: 0.9rem;
   line-height: 1;
 }
 
 .ola {
   color: #fff;
+  white-space: nowrap;
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .link-admin {
   color: #fff;
-  font-weight: bold;
+  font-weight: 600;
   text-decoration: none;
   border-bottom: 1px solid #fff;
 }
@@ -61,22 +62,30 @@ function sair() {
 }
 
 .botao {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  width: 80px;
-  height: 30px;
-  background-color: #000;
+  gap: 0.35rem;
+  height: 36px;
+  padding: 0 1rem;
+  background-color: transparent;
   color: #fff;
+  font-size: 0.9rem;
   border: 1px solid #fff;
-  border-radius: 45px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: all 0.5s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.botao:hover {
+.botao:hover,
+.botao:focus-visible {
   background-color: #fff;
   color: #000;
+}
+
+@media (max-width: 600px) {
+  .ola {
+    display: none;
+  }
 }
 </style>

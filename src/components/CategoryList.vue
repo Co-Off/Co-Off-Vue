@@ -42,41 +42,40 @@
 </template>
 <style scoped>
 .flex-container {
-    display: flex;
-    flex-wrap: nowrap;
-    background-color: rgb(255, 255, 255);
-  }
-  .flex-container > div {
-    flex: auto  ;
-    justify-content: center;
-    width: 100px;
-    margin: 10px;
-    margin-bottom: 50px;
-    text-align: center;
-    line-height: 50px;
-    font-size: 30px;
-
-  }
-  .logo{
-    width: 30%;
-    height: auto;
-    object-fit: contain;
-    cursor: pointer;
-  }
-  .button{
-    font-weight: 7px;
-    color: #000000;
-    font-size: 20px;
-    text-decoration: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem clamp(1rem, 3vw, 2rem) 3rem;
+  background-color: #fff;
 }
-  .button:hover{
-    
 
-  }
-  .logo:hover{
-    filter: brightness(1.2);
+.button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0.5rem;
+  color: #000;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 16px;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
 
-    transition: filter 0.3s;
+.button:hover,
+.button:focus-visible {
+  background-color: #f2f2f2;
+  transform: translateY(-3px);
+}
 
-  }
+.logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
 </style>
